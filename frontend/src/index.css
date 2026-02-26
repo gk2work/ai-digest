@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0a0e1a;
+  --bg-card: #111827;
+  --bg-card-hover: #1a2332;
+  --text-primary: #e5e7eb;
+  --text-muted: #6b7280;
+  --cyan: #00d4ff;
+  --topic-llm: #00d4ff;
+  --topic-cv: #a855f7;
+  --topic-agents: #ff6b35;
+  --topic-ml: #39ff14;
+  --topic-products: #ffd700;
+  --milestone: #f59e0b;
+  --readlater: #06b6d4;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1f2937 #0a0e1a;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #0a0e1a;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 3px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Syne', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .card-base {
+    @apply bg-navy-700 rounded-xl p-5 border-t-[3px] transition-all duration-200;
+  }
+
+  .card-base:hover {
+    @apply bg-navy-600 -translate-y-0.5;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  }
+
+  .card-base:focus-visible {
+    @apply outline-none ring-2 ring-cyan-accent ring-offset-2 ring-offset-navy-900;
+  }
+
+  .topic-badge {
+    @apply inline-block px-2 py-0.5 rounded text-xs font-mono font-medium;
+  }
+
+  .skeleton-pulse {
+    @apply animate-pulse bg-navy-600 rounded;
+  }
+}
+
+::selection {
+  background: rgba(0, 212, 255, 0.3);
+  color: #fff;
+}
